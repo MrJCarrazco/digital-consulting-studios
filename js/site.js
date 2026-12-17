@@ -48,33 +48,6 @@
     reveals.forEach(el => io.observe(el));
   }
 
-  /* ---------- animated counters ---------- */
-  const animateCount = (el) => {
-    const target = parseFloat(el.dataset.count);
-    const suffix = el.dataset.suffix || '';
-    const prefix = el.dataset.prefix || '';
-    const dec = (el.dataset.dec | 0);
-    if (RM) { el.textContent = prefix + target.toFixed(dec) + suffix; return; }
-    const dur = 1500, t0 = performance.now();
-    const tick = (t) => {
-      const p = Math.min((t - t0) / dur, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = prefix + (target * eased).toFixed(dec) + suffix;
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-  const counters = $$('[data-count]');
-  if (counters.length) {
-    if (!('IntersectionObserver' in window)) counters.forEach(animateCount);
-    else {
-      const cio = new IntersectionObserver((es) => es.forEach(e => {
-        if (e.isIntersecting) { animateCount(e.target); cio.unobserve(e.target); }
-      }), { threshold: 0.2 });
-      counters.forEach(el => cio.observe(el));
-    }
-  }
-
   /* ---------- card cursor spotlight ---------- */
   if (!RM && window.matchMedia('(hover:hover)').matches) {
     $$('.card').forEach(card => {
